@@ -8,7 +8,7 @@
 
     <title>NVR Justicia & Negocios</title>
 
-    <link rel="stylesheet" href="css/index.css">
+    
 
 </head>
 
@@ -18,25 +18,45 @@
 
 <header>
 
+
     <div class="logo">
 
         <img src="logo.jpeg" alt="Logo NVR Justicia">
 
         <div>
+
             <h1>NVR<span>Lex</span></h1>
+
             <p>Justicia & Negocios</p>
+
         </div>
 
     </div>
 
 
-    <nav>
+
+    <!-- BOTÓN MENU CELULAR -->
+
+    <button class="menu-toggle" id="menu-toggle">
+
+        ☰
+
+    </button>
+
+
+
+    <nav id="nav-menu">
 
         <a href="index.html">Inicio</a>
+
         <a href="nosotros.html">Nosotros</a>
+
         <a href="servicios.html">Servicios</a>
+
         <a href="equipo.html">Equipo</a>
+
         <a href="contacto.html">Contacto</a>
+
         <a href="blog.html">Blog</a>
 
     </nav>
@@ -46,37 +66,48 @@
 
 
 
+
+
 <section class="hero">
 
 
     <div class="hero-content">
 
 
+
         <div class="abogada">
+
 
             <img src="foto.jpeg" 
             alt="Abogada NVR Justicia & Negocios">
 
+
         </div>
+
 
 
 
         <h2>
 
             Defendemos tus derechos
+
             <br>
+
             con excelencia jurídica
 
         </h2>
 
 
 
+
         <p>
 
             Asesoría legal estratégica para personas y empresas,
+
             basada en ética, experiencia y compromiso.
 
         </p>
+
 
 
 
@@ -91,12 +122,17 @@
     </div>
 
 
+
 </section>
 
 
 
 
+
+
+
 <main class="container">
+
 
 
 <section class="card">
@@ -109,18 +145,26 @@ Bienvenido a NVR Justicia & Negocios
 </h2>
 
 
+
 <p>
 
 Somos un despacho jurídico comprometido con brindar
+
 soluciones legales eficaces y personalizadas.
+
 Nuestra práctica se basa en la confianza,
+
 profesionalismo y defensa integral de los intereses
+
 de nuestros clientes.
 
 </p>
 
 
+
 </section>
+
+
 
 
 
@@ -130,18 +174,27 @@ de nuestros clientes.
 
 
 
+
+
 <div class="service-box">
 
+
 <h3>⚖ Derecho Civil</h3>
+
 
 <p>
 
 Soluciones legales para proteger tu patrimonio
+
 y tus derechos personales.
 
 </p>
 
+
 </div>
+
+
+
 
 
 
@@ -149,16 +202,23 @@ y tus derechos personales.
 
 <div class="service-box">
 
+
 <h3>🏛 Derecho Empresarial</h3>
+
 
 <p>
 
 Asesoría jurídica especializada para empresas
+
 y negocios.
 
 </p>
 
+
 </div>
+
+
+
 
 
 
@@ -166,16 +226,22 @@ y negocios.
 
 <div class="service-box">
 
+
 <h3>📜 Consultoría Legal</h3>
+
 
 <p>
 
 Estrategias jurídicas adaptadas a cada caso
+
 con atención personalizada.
 
 </p>
 
+
 </div>
+
+
 
 
 
@@ -183,7 +249,11 @@ con atención personalizada.
 
 
 
+
+
 </main>
+
+
 
 
 
@@ -199,11 +269,13 @@ NVR Justicia & Negocios
 </h3>
 
 
+
 <p>
 
 Excelencia jurídica y compromiso profesional.
 
 </p>
+
 
 
 <span>
@@ -213,7 +285,76 @@ Excelencia jurídica y compromiso profesional.
 </span>
 
 
+
 </footer>
+
+
+
+
+
+
+
+
+<script>
+
+
+const botonMenu = document.getElementById("menu-toggle");
+
+const menu = document.getElementById("nav-menu");
+
+
+
+botonMenu.addEventListener("click", function(){
+
+
+    menu.classList.toggle("active");
+
+
+
+    if(menu.classList.contains("active")){
+
+
+        botonMenu.innerHTML = "✖";
+
+
+    }else{
+
+
+        botonMenu.innerHTML = "☰";
+
+
+    }
+
+
+});
+
+
+
+
+
+// cerrar menú al seleccionar una opción
+
+document.querySelectorAll("#nav-menu a").forEach(link => {
+
+
+    link.addEventListener("click", ()=>{
+
+
+        menu.classList.remove("active");
+
+        botonMenu.innerHTML="☰";
+
+
+    });
+
+
+});
+
+
+
+</script>
+
+
 
 
 
@@ -230,7 +371,114 @@ Excelencia jurídica y compromiso profesional.
     box-sizing:border-box;
 }
 
+/* ================= MENU MOVIL ================= */
 
+.menu-toggle{
+
+    display:none;
+
+    background:none;
+
+    border:none;
+
+    color:white;
+
+    font-size:35px;
+
+    cursor:pointer;
+
+}
+
+
+/* celulares y tablets */
+
+@media(max-width:768px){
+
+
+header{
+
+    position:sticky;
+
+    flex-direction:row;
+
+    justify-content:space-between;
+
+}
+
+
+.menu-toggle{
+
+    display:block;
+
+}
+
+
+nav{
+
+    position:absolute;
+
+    top:100%;
+
+    left:0;
+
+    width:100%;
+
+    background:#4a0a19;
+
+    display:none;
+
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:20px 0;
+
+}
+
+
+
+nav.active{
+
+    display:flex;
+
+}
+
+
+
+nav a{
+
+    margin:15px 0;
+
+    font-size:17px;
+
+}
+
+
+
+.logo{
+
+    flex-direction:row;
+
+}
+
+
+.logo h1{
+
+    font-size:35px;
+
+}
+
+
+.logo img{
+
+    width:65px;
+
+    height:65px;
+
+}
+
+
+}
 html{
     scroll-behavior:smooth;
 }
